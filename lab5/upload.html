@@ -17,26 +17,28 @@
         </a>
     </header>
     <main class="page">
-        <form class="upload-form" id="upload-form">
+        <form class="upload-form" id="upload-form" action="http://127.0.0.1:8000/tracks" method="post" enctype="multipart/form-data">
             <div class="upload-form__row">
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Название трека
-                        <input class="upload-form__control" id="title" type="text" placeholder="Название трека" required>
+                        <input class="upload-form__control" id="title" name="title" type="text" placeholder="Название трека" aria-describedby="title-error" required>
                     </label>
+                    <p class="upload-form__error" id="title-error"></p>
                 </div>
             </div>
             <div class="upload-form__row">
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Исполнитель
-                        <input class="upload-form__control" id="artist" type="text" placeholder="Имя артиста" required>
+                        <input class="upload-form__control" id="artist" name="artist" type="text" placeholder="Имя артиста" aria-describedby="artist-error" required>
                     </label>
+                    <p class="upload-form__error" id="artist-error"></p>
                 </div>
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Участники
-                        <input class="upload-form__control" id="members" type="text" placeholder="Необязательно">
+                        <input class="upload-form__control" id="members" name="members" type="text" placeholder="Необязательно">
                     </label>
                 </div>
             </div>
@@ -44,7 +46,7 @@
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Жанр
-                        <select class="upload-form__control" id="genre">
+                        <select class="upload-form__control" id="genre" name="genre">
                             <option>Поп</option>
                             <option>Рок</option>
                             <option>Хип-хоп</option>
@@ -60,28 +62,32 @@
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Дата релиза
-                        <input class="upload-form__control" id="release-date"  type="date">
+                        <input class="upload-form__control" id="release-date" name="releaseDate" type="date" aria-describedby="release-date-error">
                     </label>
+                    <p class="upload-form__error" id="release-date-error"></p>
                 </div>
             </div>
             <div class="upload-form__row">
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Аудиофайл MP3
-                        <input class="upload-form__control" type="file" accept=".mp3" required>
+                        <input class="upload-form__control" id="audio" name="audio" type="file" accept=".mp3" aria-describedby="audio-error" required>
                     </label>
+                    <p class="upload-form__error" id="audio-error"></p>
                 </div>
                 <div class="upload-form__fields">
                     <label class="upload-form__label">
                         Обложка (JPG, PNG)
-                        <input class="upload-form__control" type="file" accept="image/*" required>
+                        <input class="upload-form__control" id="cover" name="cover" type="file" accept=".jpg,.jpeg,.png" aria-describedby="cover-error" required>
                     </label>
+                    <p class="upload-form__error" id="cover-error"></p>
                 </div>
             </div>
             <div class="upload-form__row">
                 <button type="submit" class="button">Опубликовать</button>
                 <button type="reset" class="button button--outline">Очистить</button>
             </div>
+            <p id="upload-status"></p>
         </form>
     </main>
     <footer class="player">

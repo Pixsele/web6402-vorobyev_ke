@@ -20,6 +20,7 @@
     --color-border-strong: rgba(255, 255, 255, 0.5);
     --color-card-hover: rgba(159, 159, 159, 0.12);
     --color-like: rgb(230, 80, 120);
+    --color-error: rgb(255, 180, 190);
     --color-transparent: transparent;
     --color-current: currentColor;
 }
@@ -482,6 +483,19 @@ a {
 .upload-form__control:focus {
     outline: none;
     border-color: var(--color-accent);
+}
+
+.upload-form__control[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+.upload-form__error {
+    color: var(--color-error);
+    font-size: 14px;
+}
+
+.upload-form__error:not(:empty) {
+    margin-top: 6px;
 }
 
 .button {
