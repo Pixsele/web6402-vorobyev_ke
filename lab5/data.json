@@ -1,0 +1,18 @@
+{
+  "/tracks": {
+    "post": {
+      "message": "Данные получены"
+    }
+  },
+  "/popular-tracks": {
+    "get": {
+      "tracks": [
+        { "title": "предиктор", "listens": 1041547, "duration": "2:23" },
+        { "title": "homecoming", "listens": 1378911, "duration": "2:47" },
+        { "title": "ОГНЕЙ", "listens": 12359664, "duration": "3:01" },
+        { "title": "PANIC ATTACK", "listens": 645406, "duration": "2:56" },
+        { "title": "ВЫЛЕЧИМ", "listens": 5836630, "duration": "2:59" }
+      ]
+    }
+  }
+}
